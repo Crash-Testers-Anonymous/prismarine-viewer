@@ -280,9 +280,7 @@ function getMesh (texture, jsonModel, override) {
 class Entity {
   constructor (version, type, scene, textures = {}) {
     const e = entities[type]
-    // Skip entity types this viewer has no model for (26.3 adds some, e.g. the
-    // copper golem) instead of throwing; Mindcraft's own patch did the same.
-    if (!e) return
+    if (!e) throw new Error(`Unknown entity ${type}`)
 
     this.mesh = new THREE.Object3D()
     for (const [name, jsonModel] of Object.entries(e.geometry)) {
