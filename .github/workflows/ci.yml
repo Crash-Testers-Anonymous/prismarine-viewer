@@ -3,7 +3,10 @@ name: CI
 on:
   push:
     branches: [ master ]
+  # Not for PRs into estate-* branches: `npm i` runs the prerender, which needs 26.x data and assets the published
+  # packages do not have. The estate viewer is built from our forks, and checked, in the Mindcraft image build.
   pull_request:
+    branches: [ master ]
 
 jobs:
   Lint:
